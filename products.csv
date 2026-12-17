@@ -1,0 +1,11 @@
+productCode,name,description,price,stock
+PROD001,Laptop,Dell Inspiron 15 Laptop,55000,25
+PROD002,Smartphone,Samsung Galaxy Smartphone,30000,40
+PROD003,Headphones,Wireless Bluetooth Headphones,2500,100
+PROD004,Keyboard,Mechanical Gaming Keyboard,3500,50
+PROD005,Mouse,Wireless Optical Mouse,800,75
+PROD006,Monitor,24-inch Full HD Monitor,12000,20
+PROD007,Tablet,Android Tablet 10-inch,18000,30
+PROD008,Smartwatch,Fitness Tracking Smartwatch,4500,60
+PROD009,Charger,Fast Charging USB-C Adapter,1200,150
+PROD010,Speaker,Portable Bluetooth Speaker,3000,45
