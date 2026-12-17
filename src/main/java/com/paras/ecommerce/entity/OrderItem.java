@@ -18,17 +18,12 @@ public class OrderItem {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-
     private String productId;
 
-    @NotNull
-    @Min(1)
     private Integer stock;
 
-    @NonNull
     private Integer orderId;
 
-    @NonNull
     private Double price;
 
 }

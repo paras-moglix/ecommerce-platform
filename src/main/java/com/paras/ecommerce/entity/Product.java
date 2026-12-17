@@ -20,6 +20,8 @@ public class Product {
     private Integer stock;
     private String productCode;
     private String description;
+    private String category;
+    private String image;
     private boolean isActive = true;
 
 }
