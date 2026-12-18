@@ -3,5 +3,7 @@ package com.paras.ecommerce.enums;
 public enum OrderStatus {
     PENDING,
     PROCESSING,
-    DELIVERED
+    DELIVERED,
+    CANCELLED,
+    CONFIRMED
 }

@@ -1,11 +1,11 @@
-productCode,name,description,price,stock
-PROD001,Laptop,Dell Inspiron 15 Laptop,55000,25
-PROD002,Smartphone,Samsung Galaxy Smartphone,30000,40
-PROD003,Headphones,Wireless Bluetooth Headphones,2500,100
-PROD004,Keyboard,Mechanical Gaming Keyboard,3500,50
-PROD005,Mouse,Wireless Optical Mouse,800,75
-PROD006,Monitor,24-inch Full HD Monitor,12000,20
-PROD007,Tablet,Android Tablet 10-inch,18000,30
-PROD008,Smartwatch,Fitness Tracking Smartwatch,4500,60
-PROD009,Charger,Fast Charging USB-C Adapter,1200,150
-PROD010,Speaker,Portable Bluetooth Speaker,3000,45
+name,price,stock,product_code,description,category_id,image,is_active
+iPhone 15,65000.0,20,MOB001,Apple iPhone 15 with 128GB storage,1,iphone15.jpg,true
+Samsung Galaxy Buds,4999.0,50,AUD001,Wireless Bluetooth earbuds,2,galaxybuds.jpg,true
+Mechanical Keyboard,2500.0,30,ACC001,RGB mechanical gaming keyboard,3,keyboard.jpg,true
+Wireless Mouse,1200.0,40,ACC002,Wireless optical mouse,3,mouse.jpg,true
+Samsung Galaxy S24,72000.0,15,MOB002,Samsung Galaxy S24 smartphone,1,s24.jpg,true
+Dell Inspiron Laptop,58000.0,10,LAP001,Dell Inspiron 15 laptop,4,dell.jpg,true
+HP Wireless Headphones,3500.0,25,AUD002,HP wireless headphones,2,hp_headphones.jpg,true
+Logitech Webcam,4500.0,18,ACC003,Logitech HD webcam,3,webcam.jpg,true
+OnePlus Nord CE4,24999.0,22,MOB003,OnePlus Nord smartphone,1,oneplus.jpg,true
+Lenovo Wireless Mouse,899.0,35,ACC004,Lenovo ergonomic wireless mouse,3,lenovo_mouse.jpg,true

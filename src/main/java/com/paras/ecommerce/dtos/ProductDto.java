@@ -1,5 +1,6 @@
 package com.paras.ecommerce.dtos;
 
+import com.paras.ecommerce.entity.Category;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,6 +10,7 @@ public class ProductDto {
     private String productCode;
     private String name;
     private String description;
-    private Integer price;
+    private Double price;
+    private Category category;
     private Integer stock;
 }

@@ -1,11 +1,14 @@
 package com.paras.ecommerce.services;
 
 import com.opencsv.bean.CsvToBeanBuilder;
+import com.paras.ecommerce.Repositories.CategoryRepo;
 import com.paras.ecommerce.Repositories.ProductRepo;
 import com.paras.ecommerce.dtos.ProductCSVDto;
 import com.paras.ecommerce.dtos.ProductDto;
+import com.paras.ecommerce.entity.Category;
 import com.paras.ecommerce.entity.Product;
 import com.paras.ecommerce.exception.DuplicateProductException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
@@ -25,6 +28,7 @@ import java.util.List;
 public class ProductService {
     private final ProductRepo productRepo;
     private final ModelMapper modelMapper;
+    private final CategoryRepo categoryRepo;
 
     public Product save(ProductDto product) {
 
@@ -39,6 +43,7 @@ public class ProductService {
 
         return productRepo.save(savedProduct);
     }
+    @Transactional
     public Product update(Long id, ProductDto product) {
 
         Product oldProduct = productRepo.findById(id)
@@ -59,7 +64,7 @@ public class ProductService {
         oldProduct.setPrice(product.getPrice());
         oldProduct.setStock(product.getStock());
 
-        return productRepo.save(oldProduct);
+        return oldProduct;
     }
 
     public Product delete(Long id) {
@@ -81,19 +86,36 @@ public class ProductService {
 
         try (Reader reader = new InputStreamReader(file.getInputStream())) {
 
-            List<ProductCSVDto> productsCSVDto = (new CsvToBeanBuilder<ProductCSVDto>(reader)
-                    .withType(ProductCSVDto.class)
-                    .withIgnoreLeadingWhiteSpace(true)
-                    .build()
-                    .parse());
-            List<Product> list = productsCSVDto.stream().map(productCSVDto ->  modelMapper.map(productCSVDto, Product.class)).toList();
-            productRepo.saveAll(list);
+            List<ProductCSVDto> productsCSVDto =
+                    new CsvToBeanBuilder<ProductCSVDto>(reader)
+                            .withType(ProductCSVDto.class)
+                            .withIgnoreLeadingWhiteSpace(true)
+                            .build()
+                            .parse();
+
+            List<Product> products = productsCSVDto.stream().map(dto -> {
+
+                Category category = categoryRepo.findById(dto.getCategoryId())
+                        .orElseThrow(() -> new RuntimeException(
+                                "Category not found with ID: " + dto.getCategoryId()
+                        ));
+
+                Product product = modelMapper.map(dto, Product.class);
+                product.setCategory(category);
+                product.setId(null);
+
+                return product;
+
+            }).toList();
+
+            productRepo.saveAll(products);
+
             return productsCSVDto;
         }
         catch (Exception e) {
             throw new IOException(e);
         }
-
     }
+
 }
 

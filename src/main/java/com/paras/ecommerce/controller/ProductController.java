@@ -9,12 +9,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
-import java.io.InputStreamReader;
-import java.io.Reader;
 import java.util.List;
 
 @RestController
@@ -33,10 +29,11 @@ public class ProductController {
     }
 
     @GetMapping("/get-all-products")
-    public ResponseEntity<List<Product>> getAllProducts() {
+    public ResponseEntity<List<ProductDto>> getAllProducts() {
         log.info("Getting all products");
         List<Product> products = productService.getAllProducts();
-        return ResponseEntity.ok().body(products);
+        List<ProductDto> productDtosList = products.stream().map(product -> modelMapper.map(product, ProductDto.class)).toList();
+        return ResponseEntity.ok().body(productDtosList);
     }
 
     @PostMapping("/add")
@@ -44,7 +41,6 @@ public class ProductController {
             (@RequestBody ProductDto product) {
         Product savedProduct = productService.save(product);
         return ResponseEntity.ok(modelMapper.map(product, ProductDto.class));
-//        return ResponseEntity.ok(savedProduct);
     }
 
 
@@ -65,7 +61,6 @@ public class ProductController {
     @PostMapping("/upload")
     public ResponseEntity<List<ProductCSVDto>> uploadCsv(@RequestParam("file") MultipartFile file)
             throws Exception {
-
         return ResponseEntity.ok().body(productService.uploadProducts(file));
     }
 }
